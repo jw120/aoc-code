@@ -11,7 +11,7 @@ from dataclasses import dataclass
 from doctest import testmod
 from re import fullmatch
 from sys import stdin
-from typing import TYPE_CHECKING, TypeVar, cast
+from typing import TYPE_CHECKING, cast
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
@@ -48,10 +48,7 @@ class Valve:
         return [Valve.read(line.strip()) for line in s.splitlines()]
 
 
-T = TypeVar("T")
-
-
-def node_adj_to_dist(adj: dict[T, Iterable[T]], node: T) -> dict[T, int]:
+def node_adj_to_dist[T](adj: dict[T, Iterable[T]], node: T) -> dict[T, int]:
     """Derive distances for one node for graph from node adjacencies.
 
     >>> a = {v.name: v.tunnels for v in Valve.read_multi(TEST_DATA)}
@@ -70,7 +67,7 @@ def node_adj_to_dist(adj: dict[T, Iterable[T]], node: T) -> dict[T, int]:
     return distances
 
 
-def graph_adj_to_dist(adj: dict[T, Iterable[T]]) -> dict[tuple[T, T], int]:
+def graph_adj_to_dist[T](adj: dict[T, Iterable[T]]) -> dict[tuple[T, T], int]:
     """Derive distance matrix for graph from node adjacencies.
 
     >>> a = {v.name: v.tunnels for v in Valve.read_multi(TEST_DATA)}

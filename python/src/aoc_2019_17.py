@@ -42,8 +42,8 @@ class Scaffolding:
         self.m = Machine(code)
         self.scaffold: set[Coord] = set()
         self.intersections: set[Coord] = set()
-        self.robot_loc: Coord
-        self.robot_dir: Direction
+        self.robot_loc: Coord = Coord.origin()  # dummy initialisatior
+        self.robot_dir: Direction = Direction.UP  # dummy initialisatior
         self.max: Coord = Coord.origin()
         self._scan_image()
         self._walk_scaffold()

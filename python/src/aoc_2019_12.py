@@ -44,7 +44,7 @@ class Moon:
 
     @property
     def energy(self) -> int:
-        """Return moon's 'energy'."""
+        """Moon's 'energy'."""
         return self.r.l1_norm() * self.v.l1_norm()
 
     def __hash__(self) -> int:
@@ -79,7 +79,7 @@ class Jupiter:
 
     @property
     def energy(self) -> int:
-        """Return the 'energy' of all the moons."""
+        """The 'energy' of all the moons."""
         return sum(m.energy for m in self.moons)
 
     def show(self) -> Jupiter:

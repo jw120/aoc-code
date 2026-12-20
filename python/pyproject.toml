@@ -81,3 +81,10 @@ max-complexity = 25
 [tool.ty.rules]
 division-by-zero = "error"
 unused-ignore-comment = "warn"
+
+[tool.pyrefly]
+project-includes = [
+    "**/*.py*",
+    "**/*.ipynb",
+]
+preset = "strict"

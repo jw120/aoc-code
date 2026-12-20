@@ -49,7 +49,7 @@ class Player:
         self.animate: bool = False
         self.score: int = 0
 
-    def _run(self, stdscr: Any) -> None:  # noqa: ANN401
+    def _run(self, stdscr: Any) -> None:  # ruff: ignore[any-type]
         """Run the player."""
 
         if self.animate:

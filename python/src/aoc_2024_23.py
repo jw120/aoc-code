@@ -23,7 +23,7 @@ def parse(lines: list[str]) -> dict[str, set[str]]:
 def triples(connections: dict[str, set[str]]) -> set[tuple[str, ...]]:
     """Return all sets of three interconnected computers."""
     found: set[tuple[str, ...]] = set()
-    for s1 in connections:  # noqa: PLC0206
+    for s1 in connections:  # ruff: ignore[dict-index-missing-items]
         for s2, s3 in combinations(connections[s1], 2):
             if s3 in connections[s2]:
                 found.add(tuple(sorted([s1, s2, s3])))

@@ -57,9 +57,9 @@ class Basin:
             if row == -1:
                 assert all(c == "#" for c in (line[0:1] + line[2:])), f"Bad initial line '{line}'"
                 assert line[1] == "."
-                self.width: int = len(line) - 2
+                self.width = len(line) - 2  # pyrefly: ignore[possibly-uninitialized-attribute]
             elif all(c == "#" for c in line[:-2]) and line[-2:] == ".#":
-                self.height = row
+                self.height = row  # pyrefly: ignore[possibly-uninitialized-attribute]
             else:
                 assert line[0] == "#"
                 assert line[-1] == "#"

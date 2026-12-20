@@ -23,12 +23,12 @@ class Kind(Enum):
 
     @property
     def hallway_exit(self) -> int:
-        """Return the hallway index or the exit from the room of this kind."""
+        """Hallway index or the exit from the room of this kind."""
         return (self.value + 1) * 2
 
     @property
     def cost(self) -> int:
-        """Return the cost of a one step move of an amphipod of this kind."""
+        """Cost of a one step move of an amphipod of this kind."""
         return {"A": 1, "B": 10, "C": 100, "D": 1000}[self.name]
 
 
@@ -161,7 +161,7 @@ class State:
 
     @property
     def hallway_number(self) -> int:
-        """Return the number of pods in the hallway.
+        """Number of pods in the hallway.
 
         >>> [s.hallway_number for s in [test1, test2, test3]]
         [0, 1, 2]
@@ -226,17 +226,18 @@ class State:
                 if end is not None and self.path_available(start, end):
                     yield (start, end)
             # Amphipod in room moves to hallway
-            elif self.hallway_number < max_hallway_number:
-                # Only try and move if pod is in the wrong room or in the right room but above a wrong pod
-                if start.room != pod.kind or any(
+            elif (self.hallway_number < max_hallway_number) and (
+                start.room != pod.kind
+                or any(
                     self.mapping.get(p, pod).kind != pod.kind
                     for p in (
                         Position(start.room, i) for i in range(start.index + 1, self.room_size)
                     )
-                ):
-                    for end in (Position(None, i) for i in Position.valid_hallway_indices):
-                        if end not in self.mapping and self.path_available(start, end):
-                            yield (start, end)
+                )
+            ):
+                for end in (Position(None, i) for i in Position.valid_hallway_indices):
+                    if end not in self.mapping and self.path_available(start, end):
+                        yield (start, end)
 
     def copy(self) -> State:
         """Return a copy of the state."""

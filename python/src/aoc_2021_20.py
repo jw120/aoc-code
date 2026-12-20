@@ -129,7 +129,7 @@ class Image:
 
 def read_algo(s: str) -> Algorithm:
     """Read an algorithm from a string."""
-    assert len(s) == 512, "Wrong length for algorithm (" + str(s) + ")"
+    assert len(s) == 512, "Wrong length for algorithm (" + s + ")"
     assert all(c in "#." for c in s), "Bad char in algorithm"
     return [c == "#" for c in s]
 

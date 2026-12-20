@@ -2,14 +2,11 @@
 
 from doctest import testmod
 from sys import stdin
-from typing import TypeVar
 
 from utils import set_union
 
-K = TypeVar("K")
 
-
-def build_tree(links: list[tuple[K, K]]) -> tuple[dict[K, set[K]], dict[K, K | None], list[K]]:
+def build_tree[K](links: list[tuple[K, K]]) -> tuple[dict[K, set[K]], dict[K, K | None], list[K]]:
     """Build a representation of a tree.
 
     Given a list of key->key links, construct dicts of all forward (one->many)
@@ -67,7 +64,7 @@ test_links: list[tuple[str, str]] = [
 (test_forward, test_backward, [test_root]) = build_tree(test_links)
 
 
-def label_root_distance(root: K, forward: dict[K, set[K]]) -> dict[K, int]:
+def label_root_distance[K](root: K, forward: dict[K, set[K]]) -> dict[K, int]:
     """Return labels for each root with their distance from the root.
 
     >>> label_root_distance(test_root, test_forward)["COM"]
@@ -88,7 +85,7 @@ def label_root_distance(root: K, forward: dict[K, set[K]]) -> dict[K, int]:
     return labels
 
 
-def distance(a: K, b: K, backward: dict[K, K | None], root_dist: dict[K, int]) -> int:
+def distance[K](a: K, b: K, backward: dict[K, K | None], root_dist: dict[K, int]) -> int:
     """Return distance between two nodes along the tree.
 
     Walk backwards from each node until we find an overlapping node. Distance

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from doctest import testmod
 from sys import stdin
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, override
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
@@ -76,7 +76,7 @@ class Ship:
 
     @property
     def manhattan(self) -> int:
-        """Return the manhattan distance from the starting point."""
+        """Manhattan distance from the starting point."""
         return abs(self.x) + abs(self.y)
 
 
@@ -88,6 +88,7 @@ class ShipWithWaypoint(Ship):
         self.wp_x = 10
         self.wp_y = 1
 
+    @override
     def action(self, com: str, param: int) -> Ship:
         """Update the ship based on the action.
 

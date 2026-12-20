@@ -12,7 +12,7 @@ from typing import TYPE_CHECKING
 if TYPE_CHECKING:
     from collections.abc import Callable
 
-# ruff: noqa: E731 (allow use of lambdas instead of def)
+# ruff: file-ignore[lambda-assignment] (allow use of lambdas instead of def)
 
 
 @dataclass

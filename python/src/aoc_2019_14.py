@@ -40,7 +40,7 @@ def round_up(x: int, y: int) -> int:
     3
     """
     d, m = divmod(x, y)
-    return d + bool(m != 0)
+    return d + (m != 0)
 
 
 def all_zero(d: Mapping[Any, int]) -> bool:

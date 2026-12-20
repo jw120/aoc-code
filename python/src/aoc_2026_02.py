@@ -1,7 +1,7 @@
 """Advent of Code 2026 - Day 2."""
 
-from aoc_2024_01 import total_distance
 from collections import Counter
+from doctest import testmod
 from sys import stdin
 from typing import Final
 
@@ -24,7 +24,15 @@ def instruction_distance(position: int | None, instruction: str) -> tuple[int, i
 
 
 def part_a(program: str) -> int:
-    """Return distance travelled running the program."""
+    """Return distance travelled running the program.
+
+    >>> part_a("obbvb")
+    16
+    >>> part_a("vbgyor")
+    30
+    >>> part_a("vvvvvv")
+    35
+    """
 
     position: int | None = None
     total_distance = 0
@@ -35,17 +43,28 @@ def part_a(program: str) -> int:
 
 
 def part_b(program: str) -> int:
-    """Return distance travelled running the optimized program."""
+    """Return distance travelled running the optimized program.
+
+    >>> part_b("rybryb")
+    32
+    >>> part_b("vrvbvg")
+    33
+    >>> part_b("groovyyoyo")
+    55
+    >>> part_b("roygbvroygbvroygbv")
+    103
+    """
 
     available: Counter[str] = Counter(program)
     position: int = 0
     total_distance = 0
     while available:
         best: tuple[str, int, int] | None = None
-        for instruction in available.keys():
+        for instruction in available:
             p, d = instruction_distance(position, instruction)
             if best is None or d > best[2]:
                 best = (instruction, p, d)
+        assert best is not None
         available[best[0]] -= 1
         if available[best[0]] == 0:
             del available[best[0]]
@@ -55,13 +74,7 @@ def part_b(program: str) -> int:
 
 
 if __name__ == "__main__":
-    assert part_a("obbvb") == 16
-    assert part_a("vbgyor") == 30
-    assert part_a("vvvvvv") == 35
+    testmod()
     program: str = stdin.readline().strip()
     print(part_a(program))
-    assert part_b("rybryb") == 32
-    assert part_b("vrvbvg") == 33
-    assert part_b("groovyyoyo") == 55
-    assert part_b("roygbvroygbvroygbv") == 103
     print(part_b(program))

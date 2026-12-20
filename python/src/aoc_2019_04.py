@@ -10,7 +10,7 @@ if TYPE_CHECKING:
 def valid_one(a: int, b: int, c: int, d: int, e: int, f: int, low: int, high: int) -> bool:
     """Test for valid one."""
     n: int = 10 * (10 * (10 * (10 * (10 * a + b) + c) + d) + e) + f
-    return (low <= n <= high) and (a == b or b == c or c == d or d == e or e == f)  # noqa: PLR1714
+    return (low <= n <= high) and (a == b or b == c or c == d or d == e or e == f)  # ruff: ignore[repeated-equality-comparison]
 
 
 def valid_two(a: int, b: int, c: int, d: int, e: int, f: int, low: int, high: int) -> bool:

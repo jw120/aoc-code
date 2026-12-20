@@ -1,15 +1,13 @@
 """Basic search functions."""
 
 from collections import deque
-from typing import TYPE_CHECKING, TypeVar
+from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
     from collections.abc import Callable
 
-S = TypeVar("S")
 
-
-def bfs(start: S, at_goal: Callable[[S], bool], available: Callable[[S], list[S]]) -> int | None:
+def bfs[S](start: S, at_goal: Callable[[S], bool], available: Callable[[S], list[S]]) -> int | None:
     """Conduct basic BFS search and return length of minimum path."""
     q: deque[tuple[S, int]] = deque([(start, 0)])
     distance: dict[S, int] = {start: 0}

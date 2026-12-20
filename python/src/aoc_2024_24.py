@@ -6,7 +6,7 @@ from typing import Literal
 type Gate = tuple[str, Literal["AND", "OR", "XOR"], str, str]
 
 
-def apply(in1: bool, op: Literal["AND", "OR", "XOR"], in2: bool) -> bool:  # noqa: FBT001
+def apply(in1: bool, op: Literal["AND", "OR", "XOR"], in2: bool) -> bool:  # ruff: ignore[boolean-annotated-positional-parameter]
     """Apply given gate."""
     match op:
         case "AND":

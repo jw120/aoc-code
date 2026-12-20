@@ -39,7 +39,7 @@ class Maze:
         self._extent: Extent = Extent(len(lines), len(lines[0]))
         self._doors: dict[Coord, str] = {}
         self._keys: dict[Coord, str] = {}
-        self.start: Coord
+        self.start: Coord = Coord.origin()  # dummy initial value
         self._walls: list[list[bool]] = [
             [self._add_char(x, row, col) for col, x in enumerate(line)]
             for row, line in enumerate(lines)

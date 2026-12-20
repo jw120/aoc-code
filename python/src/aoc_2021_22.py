@@ -2,7 +2,7 @@
 
 # We (ab)use private members - don't complain
 # pyright: reportPrivateUsage=false
-# ruff: noqa: SLF001 private-member-access
+# ruff: file-ignore[private-member-access] private-member-access
 
 from __future__ import annotations
 

@@ -5,7 +5,7 @@ PYTHON_SRC := src/
 
 all: update check run
 
-run: run_2020 run_2021 run_2022 run_2023
+run: run_2019 run_2020 run_2021 run_2022 run_2023 run_2024 run_2025 run_2026
 
 run_2019: \
 	python_2019_01 python_2019_02 python_2019_03 python_2019_04 python_2019_05 \
@@ -49,7 +49,7 @@ run_2025: \
 	python_2025_01 python_2025_02 python_2025_03
 
 run_2026: \
-	python_2026_01
+	python_2026_01 python_2026_02
 
 update:
 	uv sync --upgrade
@@ -57,7 +57,7 @@ update:
 check:
 	ruff format $(PYTHON_SRC)
 	ruff check $(PYTHON_SRC)
-	ty check $(PYTHON_SRC)
+	pyrefly check $(PYTHON_SRC)
 
 python-test:
 	uv run src/golden_test.py
