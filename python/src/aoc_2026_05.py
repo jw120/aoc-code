@@ -130,12 +130,12 @@ def part_a(buttons: list[Button], n: int) -> int:
     return sum(found)
 
 
-def part_b(buttons: list[Button], n: int) -> int:
+def part_b(buttons: list[Button], limit: int) -> int:
     """Return sum of all numbers reachable.
 
-    Unlimited button presses but no more than n digits.
+    Unlimited button presses but no more than limit.
 
-    >>> part_b(TEST_BUTTONS, 4)
+    >>> part_b(TEST_BUTTONS, 9999)
     35332647
     """
 
@@ -147,7 +147,7 @@ def part_b(buttons: list[Button], n: int) -> int:
         found.add(x)
         for b in buttons:
             y = apply(x, b)
-            if y > 9999:
+            if y > limit:
                 y = x
             if y not in found:
                 queue.append((i + 1, y))
@@ -159,4 +159,4 @@ if __name__ == "__main__":
     testmod()
     buttons: list[Button] = [parse_button(s) for s in stdin.readline().split()]
     print(part_a(buttons, 3))
-    print(part_b(buttons, 4))
+    print(part_b(buttons, 9999))

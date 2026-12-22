@@ -100,6 +100,9 @@ class Coord:
             return Coord(self.x // other, self.y // other)
         raise TypeError
 
+    def __str__(self) -> str:
+        return f"({self.x}, {self.y})"
+
 
 def manhattan(c1: Coord, c2: Coord) -> int:
     """Return Manhattan distance between two coordinates.

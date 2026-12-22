@@ -49,7 +49,7 @@ run_2025: \
 	python_2025_01 python_2025_02 python_2025_03
 
 run_2026: \
-	python_2026_01 python_2026_02
+	python_2026_01 python_2026_02 python_2026_03 python_2026_04 python_2026_05
 
 update:
 	uv sync --upgrade
